@@ -5,7 +5,8 @@ description: >-
   automated-review closure. Use when Codex must open or update a PR, request
   shanewiseman as a required reviewer, monitor Jenkins and the
   jenkinsservice/ai-review check, fix check failures, respond to review comments,
-  resolve review threads, and repeat until the latest revision is clean.
+  deduplicate repeated findings, resolve review threads, and repeat until the
+  latest revision is clean.
 ---
 
 # Pull Request
@@ -87,6 +88,13 @@ After `jenkinsservice/ai-review` completes successfully, refresh all PR review
 threads and conversation comments. Process every new unresolved actionable
 comment before declaring completion.
 
+Before responding, compare each new comment with previously handled threads. A
+comment is repeated only when it raises the same underlying claim or requests
+the same change as an earlier thread and the earlier fix or disagreement still
+applies to the latest head. Wording, severity, or line-location changes alone do
+not make a finding new. If the prior disposition no longer applies or the match
+is uncertain, treat the comment as new.
+
 For a comment whose recommendation is correct:
 
 1. Reply before editing. State explicitly that you agree and briefly describe
@@ -103,9 +111,19 @@ For a comment whose recommendation is not correct:
    evidence when useful.
 3. Resolve the thread after posting the explanation.
 
-Do not silently dismiss, hide, or resolve a comment. Do not claim a fix before
-it has been pushed. Avoid duplicate replies by checking the thread history
-before posting.
+For a verified repeated comment:
+
+1. Confirm the earlier thread's fixing commit or disagreement evidence still
+   applies to the latest head.
+2. Do not reply, modify code, resolve the repeated thread, or rerun checks solely
+   because it was repeated.
+3. Treat the repeated comment as non-actionable and record its prior disposition
+   for the final report.
+
+Do not silently dismiss, hide, or resolve a new comment. Do not claim a fix
+before it has been pushed. Avoid duplicate replies by checking the thread
+history before posting. Verified repeated comments are the explicit exception:
+ignore them according to the procedure above.
 
 ## Repeat after changes
 
@@ -132,6 +150,10 @@ commit:
 - `jenkinsservice/ai-review` completed successfully within five minutes of the
   successful pipeline.
 - A final refresh after that check found no new unresolved actionable comments.
+  Verified repeated comments are non-actionable and do not block completion.
+
+If every remaining unresolved comment is a verified repeat of a previously
+handled finding, consider the PR complete.
 
 Also finish, while clearly reporting an issue, when the AI-review deadline
 expires or an unfixable external blocker prevents progress. Leave the PR open
@@ -146,5 +168,6 @@ Return:
 - Jenkins and `jenkinsservice/ai-review` outcomes.
 - Each review comment disposition and the fixing commit, or the disagreement
   rationale.
+- Each ignored repeated comment and the prior disposition it duplicates.
 - Any unresolved blocker or the statement that no unresolved actionable
   comments remain.
