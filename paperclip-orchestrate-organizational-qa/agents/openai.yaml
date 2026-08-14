@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paperclip Organizational Q&A"
+  short_description: "Orchestrate scoped organizational answers"
+  default_prompt: "Use $paperclip-orchestrate-organizational-qa to route this question through the right Paperclip reporting scope and return an evidence-aware consensus."

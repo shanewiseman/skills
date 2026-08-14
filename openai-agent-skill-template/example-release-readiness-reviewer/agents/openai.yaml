@@ -1,0 +1,17 @@
+interface:
+  display_name: "Release Readiness Reviewer"
+  short_description: "Reviews PRs and release candidates for ship/hold risk."
+  default_prompt: "Review this change for release readiness."
+
+policy:
+  allow_implicit_invocation: true
+
+# Uncomment and adapt when you have these MCP servers available.
+# dependencies:
+#   tools:
+#     - type: "mcp"
+#       value: "github"
+#       description: "Fetch PR metadata, changed files, review state, and CI status."
+#     - type: "mcp"
+#       value: "linear"
+#       description: "Fetch linked issue context, severity, and acceptance criteria."

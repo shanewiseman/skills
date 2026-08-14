@@ -1,0 +1,9 @@
+interface:
+  display_name: "Paperclip CAD Project Orchestrator"
+  short_description: "Submit, monitor, and return CAD projects"
+  default_prompt: "Use $orchestrate-paperclip-cad to submit this design request to Paperclip, monitor its gated CAD pipeline, and return the validated release artifacts."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "paperclip"
+      description: "Paperclip control-plane operations for projects, issues, agents, runs, documents, and work products"

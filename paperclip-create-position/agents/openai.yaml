@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paperclip Create Position"
+  short_description: "Design and provision a validated Paperclip position"
+  default_prompt: "Use $paperclip-create-position to define and provision a Paperclip position from this conversation."
